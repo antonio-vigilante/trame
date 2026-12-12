@@ -58,19 +58,19 @@ if ($noteFile) {
             $rest = $Matches[1].Trim()
             $inTags = ($rest -eq "")
             foreach ($t in ($rest.Trim([char[]]@('[', ']')) -split ',')) {
-                $t = $t.Trim().Trim($quotes)
+                $t = $t.Trim().Trim($quotes).Trim()
                 if ($t) { $noteTags += $t }
             }
             continue
         }
         if ($inTags -and $line -match '^\s*-\s*(.+)$') {
-            $t = $Matches[1].Trim().Trim($quotes)
+            $t = $Matches[1].Trim().Trim($quotes).Trim()
             if ($t) { $noteTags += $t }
             continue
         }
         $inTags = $false
-        if ($line -match '^title\s*:\s*(.*)$') { $noteTitle = $Matches[1].Trim().Trim($quotes) }
-        if ($line -match '^data\s*:\s*(.*)$')  { $noteDate  = $Matches[1].Trim().Trim($quotes) }
+        if ($line -match '^title\s*:\s*(.*)$') { $noteTitle = $Matches[1].Trim().Trim($quotes).Trim() }
+        if ($line -match '^data\s*:\s*(.*)$')  { $noteDate  = $Matches[1].Trim().Trim($quotes).Trim() }
     }
     $noteBody = $noteBody.Trim()
 }
