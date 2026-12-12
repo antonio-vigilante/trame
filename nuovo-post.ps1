@@ -46,7 +46,7 @@ if ($noteFile) {
     $raw = [System.IO.File]::ReadAllText($noteFile.FullName)
     $raw = $raw.TrimStart([char]0xFEFF) -replace "`r`n", "`n"
     $front = ""
-    if ($raw -match '(?s)^---\n(.*?)\n---[ \t]*(?:\n(.*))?$') {
+    if ($raw -match '(?s)^---\n(.*?)\n?---[ \t]*(?:\n(.*))?$') {
         $front    = $Matches[1]
         $noteBody = "$($Matches[2])"
     } else {
@@ -89,7 +89,7 @@ $videoFile = Get-ChildItem $inboxDir |
     Sort-Object LastWriteTime -Descending |
     Select-Object -First 1
 
-# Estrai timestamp dal nome file. Supporta sia il formato Android grezzo
+# Estrai timestamp dal nome file (anche con prefissi come IMG_ o VID_). Supporta sia il formato Android grezzo
 # (YYYYMMDD_HHmm o YYYYMMDD_HHmmSS) sia il formato con trattini usato per
 # rinominare i media (YYYY-MM-DD_HHmm o YYYY-MM-DD_HHmmSS).
 function Get-TsFromName($file) {
@@ -98,7 +98,7 @@ function Get-TsFromName($file) {
     # di direzione che finiscono nei nomi copiati da telefono/WhatsApp).
     $name = $file.BaseName -replace '\p{Cf}', ''
 
-    if ($name -match "^(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})?$") {
+    if ($name -match "^(?:[A-Za-z]+[_-])?(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})?(?:[_-]\D.*)?$") {
         $sec = if ($Matches[6]) { [int]$Matches[6] } else { 0 }
         try {
             return [DateTime]::new([int]$Matches[1], [int]$Matches[2], [int]$Matches[3],
@@ -106,7 +106,7 @@ function Get-TsFromName($file) {
         } catch {}
     }
 
-    if ($name -match "^(\d{4})-(\d{2})-(\d{2})_(\d{2})(\d{2})(\d{2})?$") {
+    if ($name -match "^(?:[A-Za-z]+[_-])?(\d{4})-(\d{2})-(\d{2})_(\d{2})(\d{2})(\d{2})?(?:[_-]\D.*)?$") {
         $sec = if ($Matches[6]) { [int]$Matches[6] } else { 0 }
         try {
             return [DateTime]::new([int]$Matches[1], [int]$Matches[2], [int]$Matches[3],
