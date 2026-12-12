@@ -4,9 +4,19 @@
 #      .\nuovo-post.ps1 -Data "09/10/2026 16.15"
 # Metti i media in inbox/ prima di lanciarlo. Tutte le immagini presenti
 # finiscono nel post; per audio e video viene preso solo il piu' recente.
+#
+# Nota di testo facoltativa: un file .md o .txt in inbox/ viene usato come
+# corpo del post. Nel suo frontmatter puo' avere "tags" (lista), "title"
+# (se vuoto, il titolo resta "GG HH.MM") e "data" (stessi formati di -Data).
+#
+# Modalita' automatica (GitHub Actions, dal cellulare con Pages CMS):
+#      pwsh ./nuovo-post.ps1 -Auto
+# Niente finestre ne' editor; il post viene creato solo se in inbox/ c'e'
+# una nota, cosi' i media caricati prima restano in attesa.
 
 param(
-    [string]$Data
+    [string]$Data,
+    [switch]$Auto
 )
 
 $root = $PSScriptRoot
@@ -14,6 +24,55 @@ $inboxDir = Join-Path $root "inbox"
 
 if (-not (Test-Path $inboxDir)) {
     New-Item -ItemType Directory -Path $inboxDir | Out-Null
+}
+
+# Nota di testo (la meno recente, se ce n'e' piu' d'una)
+$noteFile = Get-ChildItem $inboxDir -File |
+    Where-Object { @(".md", ".txt") -contains $_.Extension.ToLower() } |
+    Sort-Object LastWriteTime, Name |
+    Select-Object -First 1
+
+if ($Auto -and -not $noteFile) {
+    Write-Host "Nessuna nota in inbox: nessun post creato."
+    exit 0
+}
+
+$noteTags  = @()
+$noteTitle = ""
+$noteDate  = ""
+$noteBody  = ""
+if ($noteFile) {
+    $quotes = [char[]]@('"', "'")
+    $raw = [System.IO.File]::ReadAllText($noteFile.FullName)
+    $raw = $raw.TrimStart([char]0xFEFF) -replace "`r`n", "`n"
+    $front = ""
+    if ($raw -match '(?s)^---\n(.*?)\n---[ \t]*(?:\n(.*))?$') {
+        $front    = $Matches[1]
+        $noteBody = "$($Matches[2])"
+    } else {
+        $noteBody = $raw
+    }
+    $inTags = $false
+    foreach ($line in ($front -split "`n")) {
+        if ($line -match '^tags\s*:\s*(.*)$') {
+            $rest = $Matches[1].Trim()
+            $inTags = ($rest -eq "")
+            foreach ($t in ($rest.Trim([char[]]@('[', ']')) -split ',')) {
+                $t = $t.Trim().Trim($quotes)
+                if ($t) { $noteTags += $t }
+            }
+            continue
+        }
+        if ($inTags -and $line -match '^\s*-\s*(.+)$') {
+            $t = $Matches[1].Trim().Trim($quotes)
+            if ($t) { $noteTags += $t }
+            continue
+        }
+        $inTags = $false
+        if ($line -match '^title\s*:\s*(.*)$') { $noteTitle = $Matches[1].Trim().Trim($quotes) }
+        if ($line -match '^data\s*:\s*(.*)$')  { $noteDate  = $Matches[1].Trim().Trim($quotes) }
+    }
+    $noteBody = $noteBody.Trim()
 }
 
 $imageExt = @(".jpg", ".jpeg", ".png", ".webp")
@@ -106,7 +165,12 @@ function ConvertFrom-UserDate($text, $default) {
     return $null
 }
 
-if ($Data) {
+if (-not $Data -and $noteDate) { $Data = $noteDate }
+
+if ($Auto -and -not $Data) {
+    # Nessuna finestra: si usa la data rilevata dai media (o l'ora attuale).
+    $ts = $ts.AddSeconds(-$ts.Second)
+} elseif ($Data) {
     $chosen = ConvertFrom-UserDate $Data $ts
     if (-not $chosen) {
         Write-Warning "Data non valida: '$Data'"
@@ -193,7 +257,7 @@ $timeDot  = "$($ts.ToString("HH")).$($ts.ToString("mm"))"
 $dateStr  = $ts.ToString("yyyy-MM-dd")
 
 $postName = "$dateStr`_$hhmm.md"
-$postDir  = Join-Path $root "content\$year\$monthDir"
+$postDir  = Join-Path $root "content/$year/$monthDir"
 $postPath = Join-Path $postDir $postName
 
 New-Item -ItemType Directory -Force -Path $postDir | Out-Null
@@ -208,7 +272,7 @@ if (Test-Path $postPath) {
 $imageLines = @()
 foreach ($img in $imageFiles) {
     $cleanName = $img.Name -replace '\p{Cf}', ''
-    $dest = Join-Path $root "content\images\$cleanName"
+    $dest = Join-Path $root "content/images/$cleanName"
     if (Test-Path -LiteralPath $dest) {
         Write-Warning "Immagine gia' presente, sovrascritta: $cleanName"
     }
@@ -220,7 +284,7 @@ $imageLine = $imageLines -join "`n`n"
 # Sposta video
 $videoBlock = ""
 if ($videoFile) {
-    $dest = Join-Path $root "content\video\$($videoFile.Name)"
+    $dest = Join-Path $root "content/video/$($videoFile.Name)"
     Move-Item $videoFile.FullName $dest -Force
     $ext  = $videoFile.Extension.TrimStart('.').ToLower()
     $mime = switch ($ext) {
@@ -257,7 +321,7 @@ if ($audioFile) {
         Remove-Item $audioFile.FullName
         $audioFile = Get-Item $mp3Path
     }
-    $dest = Join-Path $root "content\audio\$($audioFile.Name)"
+    $dest = Join-Path $root "content/audio/$($audioFile.Name)"
     Move-Item $audioFile.FullName $dest -Force
     $ext  = $audioFile.Extension.TrimStart('.').ToLower()
     $mime = switch ($ext) {
@@ -274,11 +338,15 @@ if ($audioFile) {
 }
 
 # Costruisci il contenuto del post
+$title = if ($noteTitle) { $noteTitle -replace '"', '\"' } else { "$day $timeDot" }
+$tagsBlock = "tags:"
+foreach ($t in $noteTags) { $tagsBlock += "`n - $t" }
+
 $body = @"
 ---
-title: "$day $timeDot"
+title: "$title"
 date: $dateStr
-tags:
+$tagsBlock
 ---
 
 "@
@@ -286,10 +354,15 @@ tags:
 if ($imageLine)  { $body += "$imageLine`n`n" }
 if ($videoBlock) { $body += "$videoBlock`n" }
 if ($audioBlock) { $body += "$audioBlock`n" }
+if ($noteBody)   { $body += "$noteBody`n" }
 
 [System.IO.File]::WriteAllText($postPath, $body, [System.Text.Encoding]::UTF8)
 
+if ($noteFile) { Remove-Item -LiteralPath $noteFile.FullName }
+
 Write-Host "Post creato: $postPath"
+
+if ($Auto) { exit 0 }
 
 # Apri in Kate (o editor di default se Kate non e' nel PATH)
 $kate = Get-Command kate -ErrorAction SilentlyContinue

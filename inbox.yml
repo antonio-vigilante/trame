@@ -1,0 +1,45 @@
+name: Post dalla inbox
+
+# Se in inbox/ c'e' una nota (.md o .txt) caricata da Pages CMS, crea il post
+# con nuovo-post.ps1 e lo salva nel repository. Il push fatto qui fa partire
+# come sempre la pubblicazione del sito.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "inbox/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inbox
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Crea il post dalla inbox
+        env:
+          TZ: Europe/Rome
+        run: |
+          shopt -s nullglob nocaseglob
+          notes=(inbox/*.md inbox/*.txt)
+          if [ ${#notes[@]} -eq 0 ]; then
+            echo "Nessuna nota in inbox: niente da fare."
+            exit 0
+          fi
+          wavs=(inbox/*.wav)
+          if [ ${#wavs[@]} -gt 0 ] && ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+          pwsh -NoProfile -File ./nuovo-post.ps1 -Auto
+          git config user.name "github-actions[bot]"
+          git config user.email "41898313+github-actions[bot]@users.noreply.github.com"
+          git add -A .
+          git commit -m "Nuovo post dalla inbox"
+          git push

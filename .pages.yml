@@ -1,0 +1,42 @@
+media:
+  input: inbox
+  output: /inbox
+
+content:
+  - name: nuovo
+    label: Nuovo post
+    type: collection
+    path: inbox
+    fields:
+      - name: title
+        label: Titolo (facoltativo, altrimenti "GG HH.MM")
+        type: string
+      - name: data
+        label: Data e ora (facoltativa, es. 12/12/2026 11.30)
+        type: string
+      - name: tags
+        label: Tag
+        type: string
+        list: true
+      - name: body
+        label: Testo
+        type: text
+
+  - name: post
+    label: Post pubblicati
+    type: collection
+    path: content
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        type: string
+      - name: date
+        type: date
+      - name: tags
+        type: string
+        list: true
+      - name: body
+        label: Testo
+        type: text
