@@ -25,6 +25,10 @@ import Flex from "./Flex"
 import ConditionalRender from "./ConditionalRender"
 import Tagline from "./Tagline"
 import GraphScript from "./GraphScript"
+import Heatmap from "./Heatmap"
+import TagGraph from "./TagGraph"
+import TimeGraph from "./TimeGraph"
+import TagCloud from "./TagCloud"
 
 export {
   ArticleTitle,
@@ -54,4 +58,8 @@ export {
   ConditionalRender,
   Tagline,
   GraphScript,
+  Heatmap,
+  TagGraph,
+  TimeGraph,
+  TagCloud,
 }

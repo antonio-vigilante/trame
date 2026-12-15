@@ -1,0 +1,123 @@
+.diary-heatmap {
+  margin: 0 0 2.5rem;
+
+  .heatmap-year {
+    margin-bottom: 1.25rem;
+  }
+
+  .heatmap-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .heatmap-year-label {
+    font-weight: 700;
+    color: #5a5a5a;
+  }
+
+  .heatmap-count {
+    font-size: 0.8rem;
+    color: var(--gray);
+  }
+
+  .heatmap-scroll {
+    overflow: hidden;
+    padding: 2px;
+
+    @media all and (max-width: 800px) {
+      overflow-x: auto;
+    }
+  }
+
+  .heatmap-grid {
+    min-width: calc(53 * 8px);
+  }
+
+  .heatmap-months,
+  .heatmap-cells {
+    display: grid;
+    // Misura fissa calcolata su 53 settimane, così gli anni incompleti non si allargano
+    grid-template-columns: repeat(var(--weeks), calc((100% - 52 * 2px) / 53));
+    column-gap: 2px;
+  }
+
+  .heatmap-months {
+    font-size: 0.68rem;
+    color: var(--gray);
+    line-height: 1;
+    margin-bottom: 3px;
+
+    span {
+      white-space: nowrap;
+      overflow: visible;
+      width: 0;
+    }
+  }
+
+  .heatmap-cells {
+    grid-template-rows: repeat(7, auto);
+    grid-auto-flow: column;
+    row-gap: 2px;
+  }
+
+  .heatmap-legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    font-size: 0.68rem;
+    color: var(--gray);
+
+    .heatmap-cell {
+      width: 10px;
+    }
+
+    span:first-child {
+      margin-right: 3px;
+    }
+
+    span:last-child {
+      margin-left: 3px;
+    }
+  }
+
+  .heatmap-cell {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 2px;
+    background-color: var(--lightgray);
+    opacity: 0.55;
+
+    &.empty {
+      background: none;
+    }
+
+    &[data-level="1"] {
+      background-color: color-mix(in srgb, var(--secondary) 40%, var(--light));
+      opacity: 1;
+    }
+
+    &[data-level="2"] {
+      background-color: color-mix(in srgb, var(--secondary) 70%, var(--light));
+      opacity: 1;
+    }
+
+    &[data-level="3"] {
+      background-color: var(--secondary);
+      opacity: 1;
+    }
+  }
+
+  a.heatmap-cell {
+    padding: 0;
+    margin: 0;
+    transition: transform 0.15s ease;
+
+    &:hover {
+      transform: scale(1.5);
+      background-color: var(--tertiary);
+    }
+  }
+}

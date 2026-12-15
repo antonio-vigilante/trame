@@ -1,0 +1,66 @@
+.tag-cloud {
+  margin-top: 1.75rem;
+
+  & > h3 {
+    font-size: 1rem;
+    margin: 0 0 0.75rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  .tag-cloud-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 4px;
+    background-color: var(--tag-tint);
+    color: var(--darkgray);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+
+    &:hover {
+      background-color: var(--tag-color);
+      color: #fff;
+
+      .tag-cloud-count {
+        color: inherit;
+        opacity: 0.8;
+      }
+    }
+
+    // i tag della nota che si sta leggendo
+    &.current {
+      background-color: var(--tag-color);
+      color: #fff;
+      font-weight: 600;
+
+      .tag-cloud-count {
+        color: inherit;
+        opacity: 0.8;
+      }
+    }
+  }
+
+  .tag-cloud-count {
+    font-size: 0.68rem;
+    color: var(--gray);
+    font-variant-numeric: tabular-nums;
+  }
+}

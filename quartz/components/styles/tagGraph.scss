@@ -1,0 +1,214 @@
+.tag-graph,
+.time-graph {
+  margin: 0 0 2rem;
+
+  .tag-graph-outer {
+    border: 1px solid var(--lightgray);
+    border-radius: 5px;
+    height: 320px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .tag-graph-expand {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    margin: 0.3rem;
+    padding: 0.2rem;
+    border: none;
+    border-radius: 4px;
+    background-color: transparent;
+    color: var(--dark);
+    opacity: 0.5;
+    cursor: pointer;
+    transition: background-color 0.5s ease;
+
+    &:hover {
+      background-color: var(--lightgray);
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  // vista a schermo pieno, come il grafo delle note
+  .tag-graph-modal {
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    backdrop-filter: blur(4px);
+    display: none;
+
+    &.active {
+      display: block;
+    }
+
+    .tag-graph-modal-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80vw;
+      height: 80vh;
+      box-sizing: border-box;
+      border: 1px solid var(--lightgray);
+      border-radius: 5px;
+      background-color: var(--light);
+      overflow: hidden;
+
+      @media all and (max-width: 800px) {
+        width: 90%;
+      }
+    }
+
+    // a schermo pieno si leggono anche i tag usati una sola volta
+    .tg-node text {
+      opacity: 0.75;
+    }
+  }
+
+  .tag-graph-svg,
+  .time-graph-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+
+  .tg-links line {
+    stroke: var(--lightgray);
+    transition: stroke 0.15s ease, opacity 0.15s ease;
+  }
+
+  .tg-node {
+    cursor: pointer;
+
+    circle {
+      opacity: 0.45;
+      stroke: var(--light);
+      stroke-width: 1;
+      transition: opacity 0.15s ease;
+    }
+
+    &.labelled circle {
+      opacity: 1;
+    }
+
+    text {
+      font-family: var(--bodyFont);
+      font-size: 9px;
+      fill: var(--darkgray);
+      text-anchor: middle;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    &.labelled text {
+      opacity: 0.75;
+    }
+
+    a {
+      text-decoration: none;
+      background: none;
+      padding: 0;
+    }
+  }
+
+  // al passaggio del mouse: il tag e i vicini restano, il resto sfuma
+  .tag-graph-svg.focused {
+    .tg-node {
+      circle {
+        opacity: 0.2;
+      }
+      text {
+        opacity: 0;
+      }
+
+      &.active {
+        circle {
+          opacity: 1;
+          stroke: var(--darkgray);
+        }
+        text {
+          opacity: 1;
+        }
+      }
+    }
+
+    .tg-links line {
+      opacity: 0.25;
+
+      &.active {
+        opacity: 1;
+        stroke: var(--tertiary);
+      }
+    }
+  }
+}
+
+// filo del tempo
+.time-graph {
+  .tm-months {
+    line {
+      stroke: var(--lightgray);
+      stroke-dasharray: 2 3;
+    }
+    text {
+      font-family: var(--bodyFont);
+      font-size: 9px;
+      fill: var(--gray);
+    }
+  }
+
+  .tm-thread {
+    fill: none;
+    stroke: var(--gray);
+    stroke-width: 0.8;
+    opacity: 0.6;
+  }
+
+  .tm-arcs path {
+    fill: none;
+    stroke: var(--secondary);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 3;
+    opacity: 0.7;
+  }
+
+  .tm-node {
+    cursor: pointer;
+    background: none;
+    padding: 0;
+
+    circle {
+      stroke: var(--light);
+      stroke-width: 1;
+      transition: opacity 0.15s ease, r 0.15s ease;
+    }
+
+    &.active circle {
+      r: 6;
+    }
+  }
+
+  .time-graph-svg.focused .tm-node:not(.active) circle {
+    opacity: 0.35;
+  }
+
+  .tm-label {
+    font-family: var(--bodyFont);
+    font-size: 10px;
+    font-weight: 600;
+    fill: var(--darkgray);
+    paint-order: stroke;
+    stroke: var(--light);
+    stroke-width: 3px;
+    pointer-events: none;
+  }
+}
