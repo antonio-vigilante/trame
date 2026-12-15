@@ -35,6 +35,16 @@ article {
   background-color: #211e1b;
 }
 
+// Su telefono: titolo, cerca e pulsanti in riga, i tag a capo sotto
+@media all and ($mobile) {
+  .page > #quartz-body .sidebar.left {
+    flex-wrap: wrap;
+    padding: 1.25rem 1rem 0.9rem;
+    // senza questo la striscia dei tag allarga tutta la colonna della pagina
+    min-width: 0;
+  }
+}
+
 .page {
   max-width: 1350px;
   position: relative;

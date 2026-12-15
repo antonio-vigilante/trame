@@ -97,8 +97,8 @@ function renderTagGraph(svgEl: SVGSVGElement, raw: RawGraph): () => void {
     )
     .force("charge", forceManyBody().strength(-90))
     .force("collide", forceCollide<TagNode>((d) => radius(d) + 2))
-    // il riquadro è largo: tiro i nodi verso il centro più in verticale che in orizzontale
-    .force("x", forceX().strength(0.07))
+    // la forma segue quella del riquadro: larga sul computer, più tonda sul telefono
+    .force("x", forceX().strength(Math.min(0.2, 0.07 * (height / width) * 2)))
     .force("y", forceY().strength(0.2))
     .on("tick", () => {
       link

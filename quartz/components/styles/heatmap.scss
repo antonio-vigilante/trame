@@ -28,11 +28,28 @@
 
     @media all and (max-width: 800px) {
       overflow-x: auto;
+      // parte già scorsa a destra, sui mesi più recenti
+      direction: rtl;
+
+      & > * {
+        direction: ltr;
+      }
     }
   }
 
   .heatmap-grid {
     min-width: calc(53 * 8px);
+
+    @media all and (max-width: 800px) {
+      min-width: 0;
+      width: max-content;
+      margin-right: auto;
+
+      .heatmap-months,
+      .heatmap-cells {
+        grid-template-columns: repeat(var(--weeks), 10px);
+      }
+    }
   }
 
   .heatmap-months,

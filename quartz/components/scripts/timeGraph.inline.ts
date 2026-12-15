@@ -69,9 +69,17 @@ function renderTimeGraph(svgEl: SVGSVGElement, raw: RawGraph): () => void {
     .attr("x2", (d) => monthX(d.t))
     .attr("y1", -height / 2 + 20)
     .attr("y2", height / 2 - 8)
+  // etichette: salta quelle che si sovrapporrebbero alla precedente (schermi stretti)
+  let lastEnd = -Infinity
+  const shownMonths = raw.months.filter((d) => {
+    const start = monthX(d.t) + 3
+    if (start < lastEnd + 4) return false
+    lastEnd = start + d.label.length * 5.2
+    return true
+  })
   months
     .selectAll("text")
-    .data(raw.months)
+    .data(shownMonths)
     .join("text")
     .attr("x", (d) => monthX(d.t) + 3)
     .attr("y", -height / 2 + 14)

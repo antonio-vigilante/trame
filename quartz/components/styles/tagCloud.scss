@@ -1,3 +1,5 @@
+@use "../../styles/variables.scss" as *;
+
 .tag-cloud {
   margin-top: 1.75rem;
 
@@ -62,5 +64,26 @@
     font-size: 0.68rem;
     color: var(--gray);
     font-variant-numeric: tabular-nums;
+  }
+
+  // Su telefono la sidebar è una riga: i tag vanno sotto, in una striscia scorrevole
+  @media all and ($mobile) {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0.9rem;
+
+    & > h3 {
+      display: none;
+    }
+
+    ul {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 0.2rem;
+      // sfuma il bordo destro per far capire che scorre
+      mask-image: linear-gradient(to right, #000 85%, transparent);
+    }
   }
 }
