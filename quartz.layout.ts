@@ -6,7 +6,8 @@ import * as Component from "./quartz/components"
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
-  afterBody: [],
+  // navigatore precedente/successivo: compare solo nei post del diario
+  afterBody: [Component.PostNav()],
   footer: Component.Footer({
     links: {},
   }),
@@ -89,9 +90,13 @@ export const defaultContentPageLayout: PageLayout = {
       ],
     }),
     Component.TagCloud(),
+    // su telefono: menu con i tag e il grafo
+    Component.MobileMenu(),
   ],
   right: [
     Component.Tagline(),
+    // calendario del mese: solo nei post e nei riepiloghi mensili
+    Component.MonthCalendar(),
     Component.ConditionalRender({
       component: Component.Graph(graphOptions),
       condition: (page) => page.fileData.slug !== "index",
@@ -123,6 +128,7 @@ export const defaultListPageLayout: PageLayout = {
       ],
     }),
     Component.TagCloud(),
+    Component.MobileMenu(),
   ],
   right: [],
 }

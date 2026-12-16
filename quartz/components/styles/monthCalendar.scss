@@ -1,0 +1,106 @@
+.month-calendar {
+  width: 100%;
+
+  .cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+
+    h3 {
+      margin: 0;
+      font-size: 1rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+  }
+
+  .cal-count {
+    font-size: 0.72rem;
+    font-weight: normal;
+    color: var(--gray);
+  }
+
+  .cal-arrow {
+    width: 1.8rem;
+    height: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    line-height: 1;
+    background: none;
+    color: var(--secondary);
+
+    &:hover {
+      background-color: var(--highlight);
+    }
+
+    &.disabled {
+      color: var(--lightgray);
+    }
+  }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+    text-align: center;
+  }
+
+  .cal-weekday {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--gray);
+    padding-bottom: 0.2rem;
+  }
+
+  .cal-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    color: var(--gray);
+    opacity: 0.6;
+
+    &.empty {
+      visibility: hidden;
+    }
+  }
+
+  a.cal-day {
+    opacity: 1;
+    padding: 0;
+    margin: 0;
+    font-weight: 600;
+    color: var(--dark);
+    background-color: color-mix(in srgb, var(--secondary) 25%, var(--light));
+    transition: transform 0.15s ease;
+
+    &[data-count="2"] {
+      background-color: color-mix(in srgb, var(--secondary) 45%, var(--light));
+    }
+
+    &[data-count="3"] {
+      background-color: color-mix(in srgb, var(--secondary) 65%, var(--light));
+    }
+
+    &:hover {
+      transform: scale(1.12);
+      background-color: var(--tertiary);
+      color: var(--light);
+    }
+
+    &.current {
+      background-color: var(--secondary);
+      color: var(--light);
+      box-shadow: 0 0 0 2px var(--light), 0 0 0 3px var(--secondary);
+    }
+  }
+}

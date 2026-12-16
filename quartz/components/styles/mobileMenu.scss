@@ -1,0 +1,125 @@
+@use "../../styles/variables.scss" as *;
+
+.mobile-menu {
+  display: none;
+
+  @media all and ($mobile) {
+    display: contents;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .mobile-menu-button {
+    position: absolute;
+    top: 1.1rem;
+    right: 0.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    color: var(--darkgray);
+    cursor: pointer;
+
+    &:hover,
+    &[aria-expanded="true"] {
+      background-color: var(--lightgray);
+    }
+
+    .bar {
+      transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+      transform-origin: 12px 12px;
+    }
+  }
+
+  &.open .mobile-menu-button {
+    .top {
+      transform: translateY(5px) rotate(45deg);
+    }
+    .mid {
+      opacity: 0;
+    }
+    .bot {
+      transform: translateY(-5px) rotate(-45deg);
+    }
+  }
+
+  .mobile-menu-panel {
+    display: none;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0.9rem;
+    border-top: 1px solid var(--lightgray);
+  }
+
+  &.open .mobile-menu-panel {
+    display: block;
+  }
+
+  .mobile-menu-section {
+    border-bottom: 1px solid var(--lightgray);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .mobile-menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0.25rem;
+    border: none;
+    background: none;
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mobile-menu-chevron {
+    color: var(--gray);
+    transition: transform 0.2s ease;
+  }
+
+  .mobile-menu-slot {
+    display: none;
+    padding: 0 0.25rem 0.9rem;
+  }
+
+  .mobile-menu-section.open {
+    .mobile-menu-chevron {
+      transform: rotate(180deg);
+    }
+
+    .mobile-menu-slot {
+      display: block;
+    }
+  }
+
+  // dentro il menu i titoli dei componenti sono già le voci
+  .mobile-menu-slot > .tag-cloud,
+  .mobile-menu-slot > .graph {
+    margin: 0;
+
+    & > h3 {
+      display: none;
+    }
+  }
+
+  .mobile-menu-slot > .graph > .graph-outer {
+    margin: 0;
+    background-color: var(--light);
+  }
+}

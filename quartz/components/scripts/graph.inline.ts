@@ -599,8 +599,11 @@ document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
   }
 
   document.addEventListener("themechange", handleThemeChange)
+  // il menu del telefono chiede di ridisegnare il grafo quando lo sposta o lo mostra
+  document.addEventListener("graphrefresh", handleThemeChange)
   window.addCleanup(() => {
     document.removeEventListener("themechange", handleThemeChange)
+    document.removeEventListener("graphrefresh", handleThemeChange)
   })
 
   const containers = [...document.getElementsByClassName("global-graph-outer")] as HTMLElement[]

@@ -50,3 +50,34 @@ export function medianMonth(days: string[] | undefined): number {
   const sorted = [...days].sort()
   return Number(sorted[Math.floor((sorted.length - 1) / 2)].slice(5, 7)) - 1
 }
+
+export type DiaryPost = { slug: string; title: string; day: string; time: string }
+
+// Tutti i post del diario in ordine cronologico (giorno, ora, nome del file)
+export function diaryPosts(allFiles: QuartzPluginData[]): DiaryPost[] {
+  const posts: (DiaryPost & { name: string })[] = []
+  for (const file of allFiles) {
+    const day = postDay(file)
+    if (!day || !file.slug) continue
+    posts.push({
+      slug: file.slug,
+      title: (file.frontmatter?.title as string | undefined) ?? file.slug,
+      day,
+      time: postTime(file) ?? "",
+      name: fileName(file),
+    })
+  }
+  posts.sort(
+    (a, b) =>
+      a.day.localeCompare(b.day) || a.time.localeCompare(b.time) || a.name.localeCompare(b.name),
+  )
+  return posts.map(({ name: _name, ...p }) => p)
+}
+
+// Mese (YYYY-MM) di una pagina: quello del post, o quello del riepilogo mensile (2026-03.md)
+export function pageMonth(file: QuartzPluginData): string | undefined {
+  const day = postDay(file)
+  if (day) return day.slice(0, 7)
+  const m = fileName(file).match(/^(\d{4})-(\d{2})$/)
+  return m ? `${m[1]}-${m[2]}` : undefined
+}

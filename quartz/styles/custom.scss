@@ -35,13 +35,22 @@ article {
   background-color: #211e1b;
 }
 
-// Su telefono: titolo, cerca e pulsanti in riga, i tag a capo sotto
+// Su telefono: titolo, cerca e pulsanti in riga; tag e grafo nel menu
 @media all and ($mobile) {
   .page > #quartz-body .sidebar.left {
     flex-wrap: wrap;
     padding: 1.25rem 1rem 0.9rem;
-    // senza questo la striscia dei tag allarga tutta la colonna della pagina
     min-width: 0;
+    // il corpo pagina ha 1rem di margine ai lati: lo sfondo grigio va fino ai bordi
+    margin: 0 -1rem;
+    // per il pulsante del menu, in alto a destra
+    position: relative;
+  }
+
+  // finché lo script non li sposta nel menu, tag e grafo restano nascosti
+  .page > #quartz-body .sidebar.left > .tag-cloud,
+  .page > #quartz-body .sidebar.right > .graph {
+    display: none;
   }
 }
 

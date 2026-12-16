@@ -1,0 +1,41 @@
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--lightgray);
+
+  .post-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 5px;
+    background: none;
+    color: var(--dark);
+    font-weight: normal;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: var(--highlight);
+    }
+
+    &.next {
+      grid-column: 2;
+      text-align: right;
+    }
+  }
+
+  .post-nav-dir {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  .post-nav-date {
+    color: var(--secondary);
+    font-weight: 600;
+  }
+}
