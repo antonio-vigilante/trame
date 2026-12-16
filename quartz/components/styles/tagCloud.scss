@@ -27,8 +27,9 @@
     gap: 0.35em;
     padding: 0.12rem 0.5rem;
     border-radius: 4px;
-    background-color: var(--tag-tint);
-    color: var(--darkgray);
+    // stessa scala del calendario del mese: grigio, poi blu sempre più pieno
+    background-color: var(--lightgray);
+    color: var(--dark);
     font-size: 0.78rem;
     font-weight: 500;
     line-height: 1.5;
@@ -37,9 +38,27 @@
       background-color 0.15s ease,
       color 0.15s ease;
 
+    &[data-level="1"] {
+      background-color: color-mix(in srgb, var(--secondary) 25%, var(--light));
+    }
+
+    &[data-level="2"] {
+      background-color: color-mix(in srgb, var(--secondary) 45%, var(--light));
+    }
+
+    &[data-level="3"] {
+      background-color: color-mix(in srgb, var(--secondary) 65%, var(--light));
+      color: var(--light);
+
+      .tag-cloud-count {
+        color: inherit;
+        opacity: 0.75;
+      }
+    }
+
     &:hover {
-      background-color: var(--tag-color);
-      color: #fff;
+      background-color: var(--tertiary);
+      color: var(--light);
 
       .tag-cloud-count {
         color: inherit;
@@ -49,9 +68,12 @@
 
     // i tag della nota che si sta leggendo
     &.current {
-      background-color: var(--tag-color);
-      color: #fff;
+      background-color: var(--secondary);
+      color: var(--light);
       font-weight: 600;
+      box-shadow:
+        0 0 0 2px var(--light),
+        0 0 0 3px var(--secondary);
 
       .tag-cloud-count {
         color: inherit;

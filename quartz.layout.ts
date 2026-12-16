@@ -63,16 +63,9 @@ export const defaultContentPageLayout: PageLayout = {
       condition: (page) => page.fileData.slug !== "index",
     }),
     Component.TagList(),
+    // homepage come un blog: gli ultimi post
     Component.ConditionalRender({
-      component: Component.Heatmap(),
-      condition: (page) => page.fileData.slug === "index",
-    }),
-    Component.ConditionalRender({
-      component: Component.TimeGraph(),
-      condition: (page) => page.fileData.slug === "index",
-    }),
-    Component.ConditionalRender({
-      component: Component.TagGraph(),
+      component: Component.LatestPosts({ limit: 10 }),
       condition: (page) => page.fileData.slug === "index",
     }),
   ],
@@ -97,6 +90,15 @@ export const defaultContentPageLayout: PageLayout = {
     Component.Tagline(),
     // calendario del mese: solo nei post e nei riepiloghi mensili
     Component.MonthCalendar(),
+    // homepage: grafo dei tag e mappa del diario al posto del grafo delle note
+    Component.ConditionalRender({
+      component: Component.TagGraph(),
+      condition: (page) => page.fileData.slug === "index",
+    }),
+    Component.ConditionalRender({
+      component: Component.Heatmap(),
+      condition: (page) => page.fileData.slug === "index",
+    }),
     Component.ConditionalRender({
       component: Component.Graph(graphOptions),
       condition: (page) => page.fileData.slug !== "index",

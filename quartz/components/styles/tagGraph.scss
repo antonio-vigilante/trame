@@ -212,3 +212,12 @@
     pointer-events: none;
   }
 }
+
+// nella sidebar di destra il grafo è più basso
+.right .tag-graph {
+  margin-bottom: 1rem;
+
+  .tag-graph-outer {
+    height: 250px;
+  }
+}

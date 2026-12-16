@@ -26,6 +26,7 @@ import ConditionalRender from "./ConditionalRender"
 import Tagline from "./Tagline"
 import GraphScript from "./GraphScript"
 import Heatmap from "./Heatmap"
+import LatestPosts from "./LatestPosts"
 import TagGraph from "./TagGraph"
 import TimeGraph from "./TimeGraph"
 import TagCloud from "./TagCloud"
@@ -62,6 +63,7 @@ export {
   Tagline,
   GraphScript,
   Heatmap,
+  LatestPosts,
   TagGraph,
   TimeGraph,
   TagCloud,

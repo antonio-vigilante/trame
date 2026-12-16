@@ -138,3 +138,34 @@
     }
   }
 }
+
+// nella sidebar di destra: caselle a misura fissa, si scorre in orizzontale
+// e si parte dai mesi più recenti, come su telefono
+.sidebar.right .diary-heatmap {
+  margin-bottom: 1rem;
+
+  .heatmap-year {
+    margin-bottom: 0.9rem;
+  }
+
+  .heatmap-scroll {
+    overflow-x: auto;
+    direction: rtl;
+    scrollbar-width: thin;
+
+    & > * {
+      direction: ltr;
+    }
+  }
+
+  .heatmap-grid {
+    min-width: 0;
+    width: max-content;
+    margin-right: auto;
+  }
+
+  .heatmap-months,
+  .heatmap-cells {
+    grid-template-columns: repeat(var(--weeks), 9px);
+  }
+}
