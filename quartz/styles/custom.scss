@@ -54,6 +54,22 @@ article {
   }
 }
 
+// Homepage su telefono e tablet: la sidebar di destra (tagline, grafo dei tag,
+// mappa del diario) va in colonna sotto i post, e la mappa scorre al suo
+// interno invece di allargare la pagina
+@media all and not ($desktop) {
+  body[data-slug="index"] .page > #quartz-body .sidebar.right {
+    flex-direction: column;
+    min-width: 0;
+    gap: 1.5rem;
+
+    & > * {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+}
+
 .page {
   max-width: 1350px;
   position: relative;
