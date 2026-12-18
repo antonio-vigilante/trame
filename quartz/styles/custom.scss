@@ -20,11 +20,27 @@ h1, h2, h3 {
   color: #5a5a5a;
 }
 
-// prose più ariosa
+// testo dei post: Crimson Pro ha l'occhio piccolo, quindi carattere più grande
+// e interlinea più stretta che con Inter
 article {
-  p, li {
-    line-height: 1.75rem;
+  p, blockquote, ul:not(.tags) > li, ol > li {
+    font-size: 1.3rem;
+    line-height: 1.38;
   }
+
+  li p {
+    font-size: inherit;
+  }
+}
+
+// Crimson Pro sempre a peso 400: link, tag, voci di menu e nomi del grafo.
+// Il grassetto resta solo dove il testo lo chiede (strong, b) e nei titoli.
+a:not(:is(h1, h2, h3, h4, h5, h6) a),
+.mobile-menu .mobile-menu-item,
+.post-nav .post-nav-date,
+.tag-index summary,
+.tag-graph text {
+  font-weight: 400;
 }
 
 .sidebar.left {
@@ -115,7 +131,6 @@ body[data-slug="index"] article {
 // Presentazione: riquadro grigio chiarissimo
 .sidebar-intro {
   background-color: #f7f7f7;
-  border-left: 3px solid #d8d8d8;
   border-radius: 5px;
   padding: 0.8rem 1rem;
   box-sizing: border-box;
@@ -123,7 +138,6 @@ body[data-slug="index"] article {
 
 [saved-theme="dark"] .sidebar-intro {
   background-color: #24211e;
-  border-left-color: #3a3632;
 }
 
 .sidebar-tagline {

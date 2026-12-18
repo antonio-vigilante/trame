@@ -24,7 +24,7 @@ const config: QuartzConfig = {
       cdnCaching: false,
       typography: {
         header: { name: "Inter", weights: [400, 700] },
-        body: { name: "Inter", weights: [400, 700], includeItalic: true },
+        body: { name: "Crimson Pro", weights: [400, 700], includeItalic: true },
         code: "IBM Plex Mono",
       },
       colors: {

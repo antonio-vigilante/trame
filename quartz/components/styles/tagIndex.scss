@@ -77,9 +77,13 @@
       color: var(--tertiary);
     }
 
+    // i tag del post aperto: stesso peso, solo in blu
     &.current {
-      font-weight: 700;
       color: var(--secondary);
+
+      .tag-index-count {
+        color: var(--secondary);
+      }
     }
   }
 
