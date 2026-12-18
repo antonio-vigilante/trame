@@ -148,10 +148,14 @@ function ConvertFrom-UserDate($text, $default) {
     $style   = [System.Globalization.DateTimeStyles]::None
     $parsed  = [DateTime]::MinValue
 
-    $fullFormats = @("yyyy-MM-dd HH:mm", "yyyy-MM-dd HH.mm", "yyyy-MM-dd_HHmm",
-                     "dd/MM/yyyy HH:mm", "dd/MM/yyyy HH.mm", "d/M/yyyy H:mm", "d/M/yyyy H.mm")
-    $dateFormats = @("yyyy-MM-dd", "dd/MM/yyyy", "d/M/yyyy")
-    $timeFormats = @("HH:mm", "H:mm", "HH.mm", "H.mm")
+    # Spazi multipli ridotti a uno; separatori della data indifferenti (- / .).
+    $text = $text -replace '\s+', ' '
+    $dateFormats = @("yyyy-M-d", "yyyy/M/d", "yyyy.M.d", "d/M/yyyy", "d-M-yyyy", "d.M.yyyy")
+    $timeFormats = @("H:mm", "H.mm")
+    $fullFormats = @("yyyy-MM-dd_HHmm")
+    foreach ($d in $dateFormats) {
+        foreach ($t in $timeFormats) { $fullFormats += "$d $t" }
+    }
 
     if ([DateTime]::TryParseExact($text, [string[]]$fullFormats, $culture, $style, [ref]$parsed)) {
         return $parsed
@@ -172,11 +176,17 @@ if ($Auto -and -not $Data) {
     $ts = $ts.AddSeconds(-$ts.Second)
 } elseif ($Data) {
     $chosen = ConvertFrom-UserDate $Data $ts
-    if (-not $chosen) {
+    if ($chosen) {
+        $ts = $chosen
+    } elseif ($Auto) {
+        # Dal cellulare non si vede l'errore: meglio pubblicare con la data
+        # rilevata dai media che lasciare tutto fermo nella inbox.
+        Write-Warning "Data non valida: '$Data'. Uso la data rilevata: $ts"
+        $ts = $ts.AddSeconds(-$ts.Second)
+    } else {
         Write-Warning "Data non valida: '$Data'"
         exit 1
     }
-    $ts = $chosen
 } else {
     # Maschera grafica: calendario per il giorno, selettore per l'ora.
     # Parte dalla data rilevata dai media.

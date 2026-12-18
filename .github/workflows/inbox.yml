@@ -10,6 +10,8 @@ on:
       - main
     paths:
       - "inbox/**"
+      - "nuovo-post.ps1"
+      - ".github/workflows/inbox.yml"
 
 permissions:
   contents: write
