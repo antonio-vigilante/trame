@@ -22,41 +22,17 @@
     color: var(--gray);
   }
 
-  .heatmap-scroll {
-    overflow: hidden;
-    padding: 2px;
-
-    @media all and (max-width: 800px) {
-      overflow-x: auto;
-      // parte già scorsa a destra, sui mesi più recenti
-      direction: rtl;
-
-      & > * {
-        direction: ltr;
-      }
-    }
-  }
-
   .heatmap-grid {
-    min-width: calc(53 * 8px);
-
-    @media all and (max-width: 800px) {
-      min-width: 0;
-      width: max-content;
-      margin-right: auto;
-
-      .heatmap-months,
-      .heatmap-cells {
-        grid-template-columns: repeat(var(--weeks), 10px);
-      }
-    }
+    padding: 2px;
+    margin-bottom: 0.4rem;
   }
 
   .heatmap-months,
   .heatmap-cells {
     display: grid;
-    // Misura fissa calcolata su 53 settimane, così gli anni incompleti non si allargano
-    grid-template-columns: repeat(var(--weeks), calc((100% - 52 * 2px) / 53));
+    // 27 colonne: le settimane di un semestre. Le caselle si allargano fino
+    // a riempire la sidebar, senza scorrimento.
+    grid-template-columns: repeat(27, minmax(0, 1fr));
     column-gap: 2px;
   }
 
@@ -136,36 +112,5 @@
       transform: scale(1.5);
       background-color: var(--tertiary);
     }
-  }
-}
-
-// nella sidebar di destra: caselle a misura fissa, si scorre in orizzontale
-// e si parte dai mesi più recenti, come su telefono
-.sidebar.right .diary-heatmap {
-  margin-bottom: 1rem;
-
-  .heatmap-year {
-    margin-bottom: 0.9rem;
-  }
-
-  .heatmap-scroll {
-    overflow-x: auto;
-    direction: rtl;
-    scrollbar-width: thin;
-
-    & > * {
-      direction: ltr;
-    }
-  }
-
-  .heatmap-grid {
-    min-width: 0;
-    width: max-content;
-    margin-right: auto;
-  }
-
-  .heatmap-months,
-  .heatmap-cells {
-    grid-template-columns: repeat(var(--weeks), 9px);
   }
 }

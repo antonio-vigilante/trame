@@ -1,0 +1,90 @@
+.tag-index {
+  details {
+    border: 1px solid var(--lightgray);
+    border-radius: 6px;
+    background-color: var(--light);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--dark);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    // freccia della tendina
+    &::after {
+      content: "";
+      margin-left: auto;
+      width: 0.45rem;
+      height: 0.45rem;
+      border-right: 2px solid var(--gray);
+      border-bottom: 2px solid var(--gray);
+      transform: translateY(-25%) rotate(45deg);
+      transition: transform 0.2s ease;
+    }
+  }
+
+  details[open] summary {
+    border-bottom: 1px solid var(--lightgray);
+
+    &::after {
+      transform: translateY(25%) rotate(-135deg);
+    }
+  }
+
+  .tag-index-total {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--gray);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0.3rem 0;
+    max-height: 18rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  .tag-index-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.2rem 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--dark);
+    background: none;
+    border-radius: 0;
+
+    &:hover {
+      background-color: var(--highlight);
+      color: var(--tertiary);
+    }
+
+    &.current {
+      font-weight: 700;
+      color: var(--secondary);
+    }
+  }
+
+  .tag-index-count {
+    font-size: 0.75rem;
+    color: var(--gray);
+  }
+}

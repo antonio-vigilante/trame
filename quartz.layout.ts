@@ -13,39 +13,22 @@ export const sharedPageComponents: SharedLayout = {
   }),
 }
 
-// opzioni del grafo, condivise da sidebar e homepage
-const graphOptions = {
-  localGraph: {
-    drag: true,
-    zoom: true,
-    depth: 1,
-    scale: 1.1,
-    repelForce: 0.5,
-    centerForce: 0.3,
-    linkDistance: 30,
-    fontSize: 0.6,
-    opacityScale: 1,
-    removeTags: [],
-    showTags: true,
-    enableRadial: false,
-  },
-  globalGraph: {
-    drag: true,
-    zoom: true,
-    depth: -1,
-    scale: 0.9,
-    repelForce: 0.5,
-    centerForce: 0.3,
-    linkDistance: 30,
-    fontSize: 0.6,
-    opacityScale: 1,
-    removeTags: [],
-    removeSlugs: ["/"],
-    showTags: true,
-    focusOnHover: true,
-    enableRadial: true,
-  },
-}
+// sidebar uguali in tutte le pagine
+// sinistra: titolo e mappa del diario, anno per anno (su telefono: titolo e menu)
+const leftSidebar = [
+  Component.PageTitle(),
+  Component.DesktopOnly(Component.Heatmap()),
+  // su telefono: menu con Cerca, Tag e Grafo
+  Component.MobileMenu(),
+]
+
+// destra: cerca, presentazione, grafo dei tag e tendina con tutti i tag
+const rightSidebar = [
+  Component.Search(),
+  Component.Tagline(),
+  Component.TagGraph(),
+  Component.TagIndex(),
+]
 
 // components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
@@ -69,70 +52,13 @@ export const defaultContentPageLayout: PageLayout = {
       condition: (page) => page.fileData.slug === "index",
     }),
   ],
-  left: [
-    Component.PageTitle(),
-    Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.Darkmode() },
-        { Component: Component.ReaderMode() },
-      ],
-    }),
-    Component.TagCloud(),
-    // su telefono: menu con i tag e il grafo
-    Component.MobileMenu(),
-  ],
-  right: [
-    Component.Tagline(),
-    // calendario del mese: solo nei post e nei riepiloghi mensili
-    Component.MonthCalendar(),
-    // homepage: grafo dei tag e mappa del diario al posto del grafo delle note
-    Component.ConditionalRender({
-      component: Component.TagGraph(),
-      condition: (page) => page.fileData.slug === "index",
-    }),
-    Component.ConditionalRender({
-      component: Component.Heatmap(),
-      condition: (page) => page.fileData.slug === "index",
-    }),
-    Component.ConditionalRender({
-      component: Component.Graph(graphOptions),
-      condition: (page) => page.fileData.slug !== "index",
-    }),
-    Component.ConditionalRender({
-      component: Component.DesktopOnly(Component.TableOfContents()),
-      condition: (page) => page.fileData.slug !== "index",
-    }),
-    Component.ConditionalRender({
-      component: Component.Backlinks(),
-      condition: (page) => page.fileData.slug !== "index",
-    }),
-  ],
+  left: leftSidebar,
+  right: rightSidebar,
 }
 
 // components for pages that display lists of pages  (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
   beforeBody: [Component.Breadcrumbs({ showCurrentPage: false }), Component.ArticleTitle(), Component.ContentMeta()],
-  left: [
-    Component.PageTitle(),
-    Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.Darkmode() },
-      ],
-    }),
-    Component.TagCloud(),
-    Component.MobileMenu(),
-  ],
-  right: [],
+  left: leftSidebar,
+  right: rightSidebar,
 }
-
-

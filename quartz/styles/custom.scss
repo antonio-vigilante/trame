@@ -47,18 +47,31 @@ article {
     position: relative;
   }
 
-  // finché lo script non li sposta nel menu, tag e grafo restano nascosti
-  .page > #quartz-body .sidebar.left > .tag-cloud,
-  .page > #quartz-body .sidebar.right > .graph {
+  // finché lo script non li sposta nel menu, elenco e grafo dei tag restano nascosti
+  .page > #quartz-body .sidebar.right > .tag-index,
+  .page > #quartz-body .sidebar.right > .tag-graph {
+    display: none;
+  }
+
+  // la ricerca si apre dal menu: il suo pulsante non serve
+  .page > #quartz-body .sidebar.right > .search {
+    flex: 0 0 0;
+    min-width: 0;
+
+    & > .search-button {
+      display: none;
+    }
+  }
+
+  // la presentazione solo in homepage, sotto i post
+  body:not([data-slug="index"]) .page > #quartz-body .sidebar.right > .sidebar-intro {
     display: none;
   }
 }
 
-// Homepage su telefono e tablet: la sidebar di destra (tagline, grafo dei tag,
-// mappa del diario) va in colonna sotto i post, e la mappa scorre al suo
-// interno invece di allargare la pagina
+// Su telefono e tablet la sidebar di destra va in colonna sotto la pagina
 @media all and not ($desktop) {
-  body[data-slug="index"] .page > #quartz-body .sidebar.right {
+  .page > #quartz-body .sidebar.right {
     flex-direction: column;
     min-width: 0;
     gap: 1.5rem;
@@ -66,6 +79,8 @@ article {
     & > * {
       width: 100%;
       min-width: 0;
+      max-height: none;
+      flex: none;
     }
   }
 }
@@ -90,6 +105,27 @@ body[data-slug="index"] article {
   padding-top: 0;
 }
 
+// Cerca, in cima alla sidebar destra, largo quanto la colonna
+.sidebar.right > .search {
+  max-width: none;
+  width: 100%;
+  flex: none;
+}
+
+// Presentazione: riquadro grigio chiarissimo
+.sidebar-intro {
+  background-color: #f7f7f7;
+  border-left: 3px solid #d8d8d8;
+  border-radius: 5px;
+  padding: 0.8rem 1rem;
+  box-sizing: border-box;
+}
+
+[saved-theme="dark"] .sidebar-intro {
+  background-color: #24211e;
+  border-left-color: #3a3632;
+}
+
 .sidebar-tagline {
   font-size: 0.82rem;
   color: var(--dark);
@@ -97,9 +133,23 @@ body[data-slug="index"] article {
   margin: 0;
 }
 
-/* Su tutte le pagine tranne index, la tagline non serve */
-body:not([data-slug="index"]) .sidebar.right .sidebar-tagline {
-  display: none;
+// grafo dei tag nella sidebar destra: un po' più basso che in pagina
+.sidebar.right > .tag-graph {
+  margin: 0;
+
+  .tag-graph-outer {
+    height: 260px;
+  }
+}
+
+.sidebar.right .tag-index ul {
+  max-height: min(18rem, 40vh);
+}
+
+// mappa del diario nella sidebar sinistra, sotto il titolo
+.sidebar.left > .diary-heatmap {
+  width: 100%;
+  margin: 0.5rem 0 0;
 }
 
 /* Etichetta nera in basso a sinistra nei due grafi della homepage */

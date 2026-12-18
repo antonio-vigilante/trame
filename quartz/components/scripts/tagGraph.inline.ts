@@ -186,15 +186,27 @@ function closeModals() {
   }
 }
 
-document.addEventListener("nav", () => {
+// Disegna i grafi piccoli della pagina. Si ridisegnano anche su "graphrefresh",
+// che il menu del telefono manda quando sposta il grafo o lo rende visibile:
+// il grafo prende le misure dal suo contenitore.
+function renderSmallGraphs() {
   cleanups.forEach((c) => c())
   cleanups = []
+  for (const box of document.querySelectorAll<HTMLElement>(".tag-graph")) {
+    const small = box.querySelector<SVGSVGElement>(".tag-graph-svg")
+    if (!small || small.clientWidth === 0) continue
+    cleanups.push(renderTagGraph(small, JSON.parse(box.dataset.graph!) as RawGraph))
+  }
+}
+
+document.addEventListener("graphrefresh", renderSmallGraphs)
+
+document.addEventListener("nav", () => {
   closeModals()
+  renderSmallGraphs()
 
   for (const box of document.querySelectorAll<HTMLElement>(".tag-graph")) {
     const raw = JSON.parse(box.dataset.graph!) as RawGraph
-    const small = box.querySelector<SVGSVGElement>(".tag-graph-svg")
-    if (small) cleanups.push(renderTagGraph(small, raw))
 
     // pulsante per ingrandire: apre il grafo a schermo pieno
     const button = box.querySelector<HTMLButtonElement>(".tag-graph-expand")

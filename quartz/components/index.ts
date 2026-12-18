@@ -30,6 +30,7 @@ import LatestPosts from "./LatestPosts"
 import TagGraph from "./TagGraph"
 import TimeGraph from "./TimeGraph"
 import TagCloud from "./TagCloud"
+import TagIndex from "./TagIndex"
 import PostNav from "./PostNav"
 import MonthCalendar from "./MonthCalendar"
 import MobileMenu from "./MobileMenu"
@@ -67,6 +68,7 @@ export {
   TagGraph,
   TimeGraph,
   TagCloud,
+  TagIndex,
   PostNav,
   MonthCalendar,
   MobileMenu,

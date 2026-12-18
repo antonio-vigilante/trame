@@ -3,8 +3,8 @@ import { FullSlug, resolveRelative } from "../util/path"
 import { MESI, MESI_LUNGHI, postDay } from "../util/diary"
 import style from "./styles/heatmap.scss"
 
-// Mappa del diario: una griglia per anno, una colonna per settimana,
-// una riga per giorno (lunedì in alto). Il colore dice quanti post ci sono.
+// Mappa del diario: per ogni anno due griglie (gennaio–giugno, luglio–dicembre),
+// una colonna per settimana, una riga per giorno (lunedì in alto). Il colore dice quanti post ci sono.
 
 type Post = { slug: FullSlug; title: string }
 
@@ -35,44 +35,50 @@ const Heatmap: QuartzComponent = ({ fileData, allFiles, displayClass }: QuartzCo
   return (
     <div class={`diary-heatmap ${displayClass ?? ""}`}>
       {years.map((year) => {
-        // Il primo anno parte dal mese del primo post, gli altri da gennaio
-        const start =
-          year === firstYear
-            ? new Date(Date.UTC(year, first.getUTCMonth(), 1))
-            : new Date(Date.UTC(year, 0, 1))
-        const end = new Date(Date.UTC(year, 11, 31))
-
-        // Allinea l'inizio al lunedì
-        const gridStart = new Date(start)
-        gridStart.setUTCDate(gridStart.getUTCDate() - ((gridStart.getUTCDay() + 6) % 7))
-
-        const weeks: { date: Date; inRange: boolean }[][] = []
-        const monthLabels: { col: number; label: string }[] = []
+        // Il primo anno parte dal mese del primo post, gli altri da gennaio.
+        // Ogni anno è diviso in due semestri, così la griglia sta nella
+        // larghezza della sidebar senza scorrere.
+        const firstMonth = year === firstYear ? first.getUTCMonth() : 0
         let count = 0
-        for (let d = new Date(gridStart), col = 0; d <= end; col++) {
-          const week: { date: Date; inRange: boolean }[] = []
-          for (let i = 0; i < 7; i++) {
-            const inRange = d >= start && d <= end
-            if (inRange && d.getUTCDate() === 1) {
-              monthLabels.push({ col, label: MESI[d.getUTCMonth()] })
+        const halves = [
+          [0, 5],
+          [6, 11],
+        ]
+          .filter(([, to]) => to >= firstMonth)
+          .map(([from, to]) => {
+            const start = new Date(Date.UTC(year, Math.max(from, firstMonth), 1))
+            const end = new Date(Date.UTC(year, to + 1, 0))
+
+            // Allinea l'inizio al lunedì
+            const gridStart = new Date(start)
+            gridStart.setUTCDate(gridStart.getUTCDate() - ((gridStart.getUTCDay() + 6) % 7))
+
+            const weeks: { date: Date; inRange: boolean }[][] = []
+            const monthLabels: { col: number; label: string }[] = []
+            for (let d = new Date(gridStart), col = 0; d <= end; col++) {
+              const week: { date: Date; inRange: boolean }[] = []
+              for (let i = 0; i < 7; i++) {
+                const inRange = d >= start && d <= end
+                if (inRange && d.getUTCDate() === 1) {
+                  monthLabels.push({ col, label: MESI[d.getUTCMonth()] })
+                }
+                if (inRange) count += byDay.get(dayKey(d))?.length ?? 0
+                week.push({ date: new Date(d), inRange })
+                d.setUTCDate(d.getUTCDate() + 1)
+              }
+              weeks.push(week)
             }
-            if (inRange) count += byDay.get(dayKey(d))?.length ?? 0
-            week.push({ date: new Date(d), inRange })
-            d.setUTCDate(d.getUTCDate() + 1)
-          }
-          weeks.push(week)
-        }
+            return { weeks, monthLabels }
+          })
 
         return (
           <div class="heatmap-year">
             <div class="heatmap-head">
               <span class="heatmap-year-label">{year}</span>
-              <span class="heatmap-count">
-                {count} post
-              </span>
+              <span class="heatmap-count">{count} post</span>
             </div>
-            <div class="heatmap-scroll">
-              <div class="heatmap-grid" style={`--weeks: ${weeks.length}`}>
+            {halves.map(({ weeks, monthLabels }) => (
+              <div class="heatmap-grid">
                 <div class="heatmap-months">
                   {monthLabels.map(({ col, label }) => (
                     <span style={`grid-column: ${col + 1}`}>{label}</span>
@@ -88,10 +94,7 @@ const Heatmap: QuartzComponent = ({ fileData, allFiles, displayClass }: QuartzCo
                       if (posts.length === 0) {
                         return <span class="heatmap-cell" data-level="0" title={label} />
                       }
-                      const tip =
-                        posts.length === 1
-                          ? `${label}`
-                          : `${label} · ${posts.length} post`
+                      const tip = posts.length === 1 ? label : `${label} · ${posts.length} post`
                       return (
                         <a
                           class="heatmap-cell internal"
@@ -105,7 +108,7 @@ const Heatmap: QuartzComponent = ({ fileData, allFiles, displayClass }: QuartzCo
                   )}
                 </div>
               </div>
-            </div>
+            ))}
           </div>
         )
       })}

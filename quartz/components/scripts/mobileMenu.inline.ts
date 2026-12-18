@@ -1,4 +1,4 @@
-// Menu del telefono: sposta la nuvola dei tag e il grafo nel menu sotto gli 800px,
+// Menu del telefono: sposta l'elenco dei tag e il grafo dei tag nel menu sotto gli 800px,
 // e li riporta nelle sidebar sopra. Il grafo va ridisegnato ogni volta che cambia
 // posto o diventa visibile, perché prende la larghezza del contenitore.
 
@@ -12,8 +12,8 @@ document.addEventListener("nav", () => {
 
   const moved: { el: HTMLElement; slot: HTMLElement; marker: Comment }[] = []
   const entries: [string, HTMLElement | null][] = [
-    ["tags", document.querySelector<HTMLElement>(".sidebar.left .tag-cloud")],
-    ["graph", document.querySelector<HTMLElement>(".sidebar.right .graph")],
+    ["tags", document.querySelector<HTMLElement>(".sidebar.right .tag-index")],
+    ["graph", document.querySelector<HTMLElement>(".sidebar.right .tag-graph")],
   ]
   for (const [name, el] of entries) {
     const section = menu.querySelector<HTMLElement>(`[data-section="${name}"]`)!
@@ -25,18 +25,16 @@ document.addEventListener("nav", () => {
     el.before(marker)
     moved.push({ el, slot: section.querySelector<HTMLElement>(".mobile-menu-slot")!, marker })
   }
-  // niente da mostrare (es. pagina senza tag né grafo): niente menu
-  if (moved.length === 0) {
-    menu.hidden = true
-    return
-  }
 
   const mq = window.matchMedia("(max-width: 800px)")
+  const tagDetails = document.querySelector<HTMLDetailsElement>(".tag-index details")
   const place = () => {
     for (const { el, slot, marker } of moved) {
       if (mq.matches) slot.appendChild(el)
       else marker.after(el)
     }
+    // nel menu l'elenco dei tag è sempre aperto; su PC torna una tendina chiusa
+    if (tagDetails) tagDetails.open = mq.matches
     refreshGraph()
   }
   place()
@@ -49,7 +47,19 @@ document.addEventListener("nav", () => {
   }
   button.addEventListener("click", toggleMenu)
 
-  const items = [...menu.querySelectorAll<HTMLButtonElement>(".mobile-menu-item")]
+  // "Cerca": chiude il menu e apre la ricerca (il suo pulsante è nascosto su telefono)
+  const searchItem = menu.querySelector<HTMLButtonElement>(".mobile-menu-search")
+  const searchButton = document.querySelector<HTMLButtonElement>(".search .search-button")
+  if (!searchButton) searchItem?.closest<HTMLElement>(".mobile-menu-section")!.setAttribute("hidden", "")
+  const openSearch = () => {
+    if (menu.classList.contains("open")) toggleMenu()
+    searchButton?.click()
+  }
+  searchItem?.addEventListener("click", openSearch)
+
+  const items = [
+    ...menu.querySelectorAll<HTMLButtonElement>(".mobile-menu-item:not(.mobile-menu-search)"),
+  ]
   const toggleSection = (e: Event) => {
     const item = e.currentTarget as HTMLButtonElement
     const section = item.closest(".mobile-menu-section")!
@@ -62,6 +72,7 @@ document.addEventListener("nav", () => {
   window.addCleanup(() => {
     mq.removeEventListener("change", place)
     button.removeEventListener("click", toggleMenu)
+    searchItem?.removeEventListener("click", openSearch)
     items.forEach((item) => item.removeEventListener("click", toggleSection))
     // rimette tutto a posto prima che la pagina successiva prenda il suo posto
     for (const { el, marker } of moved) {

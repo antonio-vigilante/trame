@@ -3,9 +3,10 @@ import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } fro
 import script from "./scripts/mobileMenu.inline"
 import style from "./styles/mobileMenu.scss"
 
-// Menu a scomparsa per il telefono: le voci "Tag" e "Grafo" si aprono a fisarmonica.
-// Lo script ci sposta dentro la nuvola dei tag (sidebar sinistra) e il grafo
-// (sidebar destra) quando lo schermo è stretto, e li rimette a posto quando si allarga.
+// Menu a scomparsa per il telefono. "Cerca" apre la ricerca; "Tag" e "Grafo" si
+// aprono a fisarmonica. Lo script ci sposta dentro l'elenco di tutti i tag e il
+// grafo dei tag (sidebar destra) quando lo schermo è stretto, e li rimette a
+// posto quando si allarga.
 
 const chevron = (
   <svg class="mobile-menu-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
@@ -31,6 +32,17 @@ const MobileMenu: QuartzComponent = ({ displayClass }: QuartzComponentProps) => 
       </svg>
     </button>
     <nav id="mobile-menu-panel" class="mobile-menu-panel" aria-label="Menu">
+      <section class="mobile-menu-section" data-section="search">
+        <button class="mobile-menu-item mobile-menu-search" type="button">
+          Cerca
+          <svg class="mobile-menu-chevron" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="8" cy="8" r="6.5" />
+              <path d="M13 13l5.5 5.5" stroke-linecap="square" />
+            </g>
+          </svg>
+        </button>
+      </section>
       <section class="mobile-menu-section" data-section="tags">
         <button class="mobile-menu-item" type="button" aria-expanded="false">
           Tag {chevron}
