@@ -137,6 +137,12 @@
     }
   }
 
+  // la mappa del diario è "desktop-only": nel menu torna visibile
+  .mobile-menu-slot > .diary-heatmap {
+    display: block;
+    margin: 0;
+  }
+
   .mobile-menu-slot > .tag-graph {
     margin: 0;
 

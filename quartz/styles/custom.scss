@@ -51,7 +51,7 @@ a:not(:is(h1, h2, h3, h4, h5, h6) a),
   background-color: #211e1b;
 }
 
-// Su telefono: titolo, cerca e pulsanti in riga; tag e grafo nel menu
+// Su telefono: titolo e pulsante del menu in riga; cerca, giorni, tag e grafo nel menu
 @media all and ($mobile) {
   .page > #quartz-body .sidebar.left {
     flex-wrap: wrap;
@@ -113,6 +113,11 @@ a:not(:is(h1, h2, h3, h4, h5, h6) a),
 
     & .page-header {
       margin-top: 3rem;
+
+      // su telefono il primo post comincia subito sotto la barra del titolo
+      @media all and ($mobile) {
+        margin-top: 0.5rem;
+      }
     }
   }
 }

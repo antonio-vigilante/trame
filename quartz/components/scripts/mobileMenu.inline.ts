@@ -1,4 +1,4 @@
-// Menu del telefono: sposta l'elenco dei tag e il grafo dei tag nel menu sotto gli 800px,
+// Menu del telefono: sposta la mappa del diario, l'elenco dei tag e il grafo dei tag nel menu sotto gli 800px,
 // e li riporta nelle sidebar sopra. Il grafo va ridisegnato ogni volta che cambia
 // posto o diventa visibile, perché prende la larghezza del contenitore.
 
@@ -12,6 +12,7 @@ document.addEventListener("nav", () => {
 
   const moved: { el: HTMLElement; slot: HTMLElement; marker: Comment }[] = []
   const entries: [string, HTMLElement | null][] = [
+    ["days", document.querySelector<HTMLElement>(".sidebar.left > .diary-heatmap")],
     ["tags", document.querySelector<HTMLElement>(".sidebar.right .tag-index")],
     ["graph", document.querySelector<HTMLElement>(".sidebar.right .tag-graph")],
   ]

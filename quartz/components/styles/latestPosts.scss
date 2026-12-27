@@ -1,3 +1,5 @@
+@use "../../styles/variables.scss" as *;
+
 .latest-posts {
   display: flex;
   flex-direction: column;
@@ -8,6 +10,14 @@
 
     &:first-child {
       padding-top: 0.5rem;
+
+      // su telefono niente spazio in più sopra il primo post
+      // (il margine viene dalla regola generica per "header")
+      @media all and ($mobile) {
+        .latest-post-head {
+          margin-top: 0;
+        }
+      }
     }
   }
 
