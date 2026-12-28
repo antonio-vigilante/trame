@@ -277,11 +277,19 @@ if (Test-Path $postPath) {
     exit 1
 }
 
+# Nome sicuro per i link: via i caratteri invisibili; spazi, parentesi e altri
+# simboli (che romperebbero il link Markdown) diventano trattini.
+function Get-CleanName($file) {
+    $base = $file.BaseName -replace '\p{Cf}', '' -replace '[^\p{L}\p{N}._-]+', '-'
+    $base = $base.Trim('-')
+    if (-not $base) { $base = "media" }
+    return "$base$($file.Extension -replace '\p{Cf}', '')"
+}
+
 # Sposta immagini (tutte quelle in inbox, in ordine cronologico).
-# Dal nome vengono tolti i caratteri invisibili, che romperebbero il link.
 $imageLines = @()
 foreach ($img in $imageFiles) {
-    $cleanName = $img.Name -replace '\p{Cf}', ''
+    $cleanName = Get-CleanName $img
     $dest = Join-Path $root "content/images/$cleanName"
     if (Test-Path -LiteralPath $dest) {
         Write-Warning "Immagine gia' presente, sovrascritta: $cleanName"
@@ -294,8 +302,9 @@ $imageLine = $imageLines -join "`n`n"
 # Sposta video
 $videoBlock = ""
 if ($videoFile) {
-    $dest = Join-Path $root "content/video/$($videoFile.Name)"
-    Move-Item $videoFile.FullName $dest -Force
+    $cleanName = Get-CleanName $videoFile
+    $dest = Join-Path $root "content/video/$cleanName"
+    Move-Item -LiteralPath $videoFile.FullName $dest -Force
     $ext  = $videoFile.Extension.TrimStart('.').ToLower()
     $mime = switch ($ext) {
         "mp4"  { "video/mp4"  }
@@ -306,7 +315,7 @@ if ($videoFile) {
     }
     $videoBlock = @"
 <video controls>
-  <source src="/video/$($videoFile.Name)" type="$mime"/>
+  <source src="/video/$cleanName" type="$mime"/>
   Il tuo browser non supporta il video HTML5.
 </video>
 "@
@@ -331,8 +340,9 @@ if ($audioFile) {
         Remove-Item $audioFile.FullName
         $audioFile = Get-Item $mp3Path
     }
-    $dest = Join-Path $root "content/audio/$($audioFile.Name)"
-    Move-Item $audioFile.FullName $dest -Force
+    $cleanName = Get-CleanName $audioFile
+    $dest = Join-Path $root "content/audio/$cleanName"
+    Move-Item -LiteralPath $audioFile.FullName $dest -Force
     $ext  = $audioFile.Extension.TrimStart('.').ToLower()
     $mime = switch ($ext) {
         "mp3" { "audio/mpeg" }
@@ -341,7 +351,7 @@ if ($audioFile) {
     }
     $audioBlock = @"
 <audio controls>
-  <source src="/audio/$($audioFile.Name)" type="$mime"/>
+  <source src="/audio/$cleanName" type="$mime"/>
   Il tuo browser non supporta l'audio HTML5.
 </audio>
 "@
