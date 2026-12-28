@@ -22,10 +22,9 @@ const leftSidebar = [
   Component.MobileMenu(),
 ]
 
-// destra: cerca, presentazione, grafo dei tag e tendina con tutti i tag
+// destra: cerca, grafo dei tag e tendina con tutti i tag
 const rightSidebar = [
   Component.Search(),
-  Component.Tagline(),
   Component.TagGraph(),
   Component.TagIndex(),
 ]
@@ -46,6 +45,11 @@ export const defaultContentPageLayout: PageLayout = {
       condition: (page) => page.fileData.slug !== "index",
     }),
     Component.TagList(),
+    // homepage: la presentazione, prima dei post
+    Component.ConditionalRender({
+      component: Component.Tagline(),
+      condition: (page) => page.fileData.slug === "index",
+    }),
     // homepage come un blog: gli ultimi post
     Component.ConditionalRender({
       component: Component.LatestPosts({ limit: 10 }),

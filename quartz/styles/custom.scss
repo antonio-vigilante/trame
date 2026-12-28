@@ -78,11 +78,6 @@ a:not(:is(h1, h2, h3, h4, h5, h6) a),
       display: none;
     }
   }
-
-  // la presentazione solo in homepage, sotto i post
-  body:not([data-slug="index"]) .page > #quartz-body .sidebar.right > .sidebar-intro {
-    display: none;
-  }
 }
 
 // Su telefono e tablet la sidebar di destra va in colonna sotto la pagina
@@ -133,23 +128,25 @@ body[data-slug="index"] article {
   flex: none;
 }
 
-// Presentazione: riquadro grigio chiarissimo
-.sidebar-intro {
-  background-color: #f7f7f7;
+// Presentazione in homepage, prima dei post: callout celeste polvere,
+// la versione pastello del blu dei link. Testo poco più piccolo dei post (1.3rem)
+.home-intro {
+  background-color: #e9f0f5;
   border-radius: 5px;
-  padding: 0.8rem 1rem;
+  padding: 0.8rem 1.1rem;
+  margin: 0.5rem 0 1.25rem;
   box-sizing: border-box;
+
+  p {
+    font-size: 1.15rem;
+    line-height: 1.4;
+    color: var(--dark);
+    margin: 0;
+  }
 }
 
-[saved-theme="dark"] .sidebar-intro {
-  background-color: #24211e;
-}
-
-.sidebar-tagline {
-  font-size: 0.82rem;
-  color: var(--dark);
-  line-height: 1.65;
-  margin: 0;
+[saved-theme="dark"] .home-intro {
+  background-color: #1f2a31;
 }
 
 // grafo dei tag nella sidebar destra: un po' più basso che in pagina
