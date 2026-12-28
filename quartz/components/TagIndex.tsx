@@ -1,3 +1,4 @@
+import { tagLabel } from "../util/tagLabel"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { FullSlug, resolveRelative, slugTag } from "../util/path"
 import style from "./styles/tagIndex.scss"
@@ -33,7 +34,7 @@ const TagIndex: QuartzComponent = ({ fileData, allFiles, displayClass }: QuartzC
                 class={`internal tag-index-item${current.has(tag) ? " current" : ""}`}
                 href={resolveRelative(fileData.slug!, `tags/${slugTag(tag)}` as FullSlug)}
               >
-                <span>{tag.replace(/-/g, " ")}</span>
+                <span>{tagLabel(tag)}</span>
                 <span class="tag-index-count">{n}</span>
               </a>
             </li>

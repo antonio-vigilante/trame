@@ -1,3 +1,4 @@
+import { tagLabel } from "../util/tagLabel"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { FullSlug, resolveRelative, slugTag } from "../util/path"
 import style from "./styles/tagCloud.scss"
@@ -40,7 +41,7 @@ const TagCloud: QuartzComponent = ({ fileData, allFiles, displayClass }: QuartzC
                 data-level={level(n)}
                 title={`${n} post`}
               >
-                {tag.replace(/-/g, " ")}
+                {tagLabel(tag)}
                 <span class="tag-cloud-count">{n}</span>
               </a>
             </li>

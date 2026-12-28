@@ -1,3 +1,4 @@
+import { tagLabel } from "../../util/tagLabel"
 import FlexSearch, { DefaultDocumentSearchResults } from "flexsearch"
 import { ContentDetails } from "../../plugins/emitters/contentIndex"
 import { registerEscapeHandler, removeAllChildren } from "./util"
@@ -288,9 +289,9 @@ async function setupSearch(searchElement: Element, currentSlug: FullSlug, data: 
     return tags
       .map((tag) => {
         if (tag.toLowerCase().includes(term.toLowerCase())) {
-          return `<li><p class="match-tag">#${tag}</p></li>`
+          return `<li><p class="match-tag">#${tagLabel(tag)}</p></li>`
         } else {
-          return `<li><p>#${tag}</p></li>`
+          return `<li><p>#${tagLabel(tag)}</p></li>`
         }
       })
       .slice(0, numTagResults)

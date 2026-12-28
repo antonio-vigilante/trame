@@ -1,3 +1,4 @@
+import { tagLabel } from "../../util/tagLabel"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../types"
 import style from "../styles/listPage.scss"
 import { PageList, SortFn } from "../PageList"
@@ -81,7 +82,7 @@ export default ((opts?: Partial<TagContentOptions>) => {
                 <div>
                   <h2>
                     <a class="internal tag-link" href={href}>
-                      {tag}
+                      {tagLabel(tag)}
                     </a>
                   </h2>
                   {content && <p>{content}</p>}

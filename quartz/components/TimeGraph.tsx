@@ -1,3 +1,4 @@
+import { tagLabel } from "../util/tagLabel"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { FullSlug, resolveRelative, simplifySlug } from "../util/path"
 import { MESI, MESI_LUNGHI, postDay, postTime } from "../util/diary"
@@ -25,7 +26,7 @@ const TimeGraph: QuartzComponent = ({ fileData, allFiles, displayClass }: Quartz
       slug: file.slug,
       day,
       time: postTime(file),
-      tags: ((file.frontmatter?.tags ?? []) as string[]).map((t) => t.replace(/-/g, " ")),
+      tags: ((file.frontmatter?.tags ?? []) as string[]).map(tagLabel),
       name: file.filePath ?? file.slug,
     })
   }

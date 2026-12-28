@@ -1,3 +1,4 @@
+import { tagLabel } from "./tagLabel"
 import { promises as fs } from "fs"
 import { FontWeight, SatoriOptions } from "satori/wasm"
 import { GlobalConfiguration } from "../cfg"
@@ -393,7 +394,7 @@ export const defaultImage: SocialImageOptions["imageStructure"] = ({
                 fontSize: 24,
               }}
             >
-              #{tag}
+              #{tagLabel(tag)}
             </div>
           ))}
         </div>

@@ -1,3 +1,4 @@
+import { tagLabel } from "../util/tagLabel"
 import { FullSlug, resolveRelative } from "../util/path"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { classNames } from "../util/lang"
@@ -12,7 +13,7 @@ const TagList: QuartzComponent = ({ fileData, displayClass }: QuartzComponentPro
           return (
             <li>
               <a href={linkDest} class="internal tag-link">
-                {tag}
+                {tagLabel(tag)}
               </a>
             </li>
           )

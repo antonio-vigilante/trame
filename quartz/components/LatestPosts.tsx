@@ -1,3 +1,4 @@
+import { tagLabel } from "../util/tagLabel"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { FilePath, FullSlug, normalizeHastElement, resolveRelative } from "../util/path"
 import { htmlToJsx } from "../util/jsx"
@@ -75,7 +76,7 @@ export default ((userOpts?: Partial<Options>) => {
                         href={resolveRelative(slug, `tags/${tag}` as FullSlug)}
                         class="internal tag-link"
                       >
-                        {tag}
+                        {tagLabel(tag)}
                       </a>
                     </li>
                   ))}

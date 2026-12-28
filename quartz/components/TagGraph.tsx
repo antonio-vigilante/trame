@@ -1,3 +1,4 @@
+import { tagLabel } from "../util/tagLabel"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { FullSlug, resolveRelative, slugTag } from "../util/path"
 import { medianMonth, postDay } from "../util/diary"
@@ -42,7 +43,7 @@ const TagGraph: QuartzComponent = ({ fileData, allFiles, displayClass }: QuartzC
   const data: TagGraphData = {
     nodes: [...counts.entries()].map(([tag, count]) => ({
       id: tag,
-      label: tag.replace(/-/g, " "),
+      label: tagLabel(tag),
       count,
       href: resolveRelative(fileData.slug!, `tags/${slugTag(tag)}` as FullSlug),
       month: medianMonth(days.get(tag)),
